@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your World Cup Trading Card | FanZone 2026</title>
+<meta property="og:title" content="Get Your World Cup 2026 Fan Trading Card">
+<meta property="og:description" content="Generate your personalized World Cup fan card. Share it. Show your allegiance.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #f59e0b;
+    --gold-light: #fcd34d;
+    --gold-dark: #d97706;
+    --bg: #0d0d0d;
+    --card-bg: #111111;
+    --border: #1f1f1f;
+    --text: #f5f5f5;
+    --muted: #6b7280;
+    --surface: #181818;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(13,13,13,0.95);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+  }
+
+  .logo {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: var(--gold);
+  }
+
+  .logo span { color: var(--text); }
+
+  .counter-pill {
+    background: var(--border);
+    border: 1px solid #2a2a2a;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .counter-pill strong { color: var(--gold); font-weight: 700; }
+
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  .hero {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: #000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 6vw, 60px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+
+  h1 .gold { color: var(--gold); }
+
+  .subtitle {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 460px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .layout { grid-template-columns: 1fr; }
+    .card-column { order: -1; }
+  }
+
+  /* FORM */
+  .form-section h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  .field {
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+
+  input, select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 15px;
+    color: var(--text);
+    font-family: inherit;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+  }
+
+  select option { background: #1a1a1a; }
+
+  .generate-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(245,158,11,0.3);
+  }
+
+  /* CARD */
+  .card-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .trading-card {
+    width: 280px;
+    min-height: 400px;
+    border-radius: 20px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(160deg, #1a1200 0%, #0d0d0d 50%, #0a0800 100%);
+    border: 1px solid #2a2000;
+    box-shadow:
+      0 0 0 1px rgba(245,158,11,0.15),
+      0 20px 60px rgba(0,0,0,0.7),
+      inset 0 1px 0 rgba(245,158,11,0.2);
+    transition: all 0.3s;
+  }
+
+  .trading-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+  }
+
+  .trading-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(245,158,11,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .card-event {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  .card-flag-area {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    line-height: 1;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-name {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 8px rgba(245,158,11,0.3);
+    position: relative;
+    z-index: 1;
+    word-break: break-word;
+  }
+
+  .card-divider {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+    margin: 12px auto;
+  }
+
+  .card-stats {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(245,158,11,0.04);
+    border: 1px solid rgba(245,158,11,0.1);
+    border-radius: 7px;
+  }
+
+  .stat-key {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    opacity: 0.8;
+  }
+
+  .stat-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: right;
+    max-width: 150px;
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-brand {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .card-serial {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 600;
+    font-family: monospace;
+    letter-spacing: 1px;
+  }
+
+  .card-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.3;
+    padding: 40px 0;
+  }
+
+  .card-placeholder-icon { font-size: 48px; }
+  .card-placeholder-text { font-size: 13px; color: var(--muted); }
+
+  .card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 280px;
+  }
+
+  .btn {
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: #000;
+  }
+
+  .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(245,158,11,0.3); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover { border-color: var(--muted); background: var(--surface); }
+
+  .btn-orange {
+    background: #f97316;
+    color: #fff;
+  }
+
+  .btn-orange:hover { background: #ea580c; transform: translateY(-1px); }
+
+  .print-note {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .share-section {
+    margin-top: 32px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+
+  .share-section h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .share-section p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  @media print {
+    body { background: #fff; }
+    header, .form-section, .card-actions, .share-section, footer { display: none !important; }
+    main { padding: 0; }
+    .layout { grid-template-columns: 1fr; }
+    .trading-card {
+      width: 300px;
+      margin: 40px auto;
+      box-shadow: none;
+      border: 2px solid var(--gold-dark);
+    }
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  footer a { color: var(--gold); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Cup<span>Fever</span></div>
+  <div class="counter-pill">
+    <strong id="card-counter">6,247</strong> cards generated
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-badge">Limited Edition</div>
+    <h1>Your <span class="gold">World Cup</span> Trading Card</h1>
+    <p class="subtitle">Generate your fan card. Share it everywhere. Show the world where your allegiance lies before June 11.</p>
+  </div>
+
+  <div class="layout">
+    <div class="form-section">
+      <h2>Build your card</h2>
+
+      <div class="field">
+        <label for="fan-name">Your first name</label>
+        <input type="text" id="fan-name" placeholder="e.g. Marcus" maxlength="20" oninput="liveUpdate()">
+      </div>
+
+      <div class="field">
+        <label for="fan-team">Nation you support</label>
+        <select id="fan-team" onchange="liveUpdate()">
+          <option value="">Select your team...</option>
+          <option value="England|🏴󠁧󠁢󠁥󠁮󠁧󠁿|#cf1124">England</option>
+          <option value="USA|🇺🇸|#002868">USA</option>
+          <option value="Brazil|🇧🇷|#009c3b">Brazil</option>
+          <option value="France|🇫🇷|#002395">France</option>
+          <option value="Argentina|🇦🇷|#74acdf">Argentina</option>
+          <option value="Germany|🇩🇪|#111111">Germany</option>
+          <option value="Spain|🇪🇸|#c60b1e">Spain</option>
+          <option value="Portugal|🇵🇹|#006600">Portugal</option>
+          <option value="Mexico|🇲🇽|#006847">Mexico</option>
+          <option value="Netherlands|🇳🇱|#ae1c28">Netherlands</option>
+          <option value="Morocco|🇲🇦|#c1272d">Morocco</option>
+          <option value="Japan|🇯🇵|#bc002d">Japan</option>
+          <option value="South Korea|🇰🇷|#003478">South Korea</option>
+          <option value="Australia|🇦🇺|#00008b">Australia</option>
+          <option value="Belgium|🇧🇪|#000000">Belgium</option>
+          <option value="Colombia|🇨🇴|#fcd116">Colombia</option>
+          <option value="Uruguay|🇺🇾|#75aadb">Uruguay</option>
+          <option value="Senegal|🇸🇳|#00853f">Senegal</option>
+          <option value="Canada|🇨🇦|#ff0000">Canada</option>
+          <option value="Switzerland|🇨🇭|#ff0000">Switzerland</option>
+          <option value="Poland|🇵🇱|#dc143c">Poland</option>
+          <option value="Croatia|🇭🇷|#ff0000">Croatia</option>
+          <option value="Serbia|🇷🇸|#c6363c">Serbia</option>
+          <option value="Ecuador|🇪🇨|#ffdd00">Ecuador</option>
+          <option value="Saudi Arabia|🇸🇦|#006c35">Saudi Arabia</option>
+          <option value="Cameroon|🇨🇲|#007a5e">Cameroon</option>
+          <option value="Ghana|🇬🇭|#006b3f">Ghana</option>
+          <option value="Nigeria|🇳🇬|#008751">Nigeria</option>
+          <option value="Iran|🇮🇷|#239f40">Iran</option>
+          <option value="Wales|🏴󠁧󠁢󠁷󠁬󠁳󠁿|#c8102e">Wales</option>
+          <option value="Scotland|🏴󠁧󠁢󠁳󠁣󠁴󠁿|#003399">Scotland</option>
+          <option value="Turkey|🇹🇷|#e30a17">Turkey</option>
+          <option value="Austria|🇦🇹|#ed2939">Austria</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="fan-prediction">Your predicted finish</label>
+        <select id="fan-prediction" onchange="liveUpdate()">
+          <option value="">Select prediction...</option>
+          <option value="Group Stage">Group Stage</option>
+          <option value="Round of 16">Round of 16</option>
+          <option value="Quarter-Final">Quarter-Final</option>
+          <option value="Semi-Final">Semi-Final</option>
+          <option value="Final">Final</option>
+          <option value="WORLD CHAMPIONS">WORLD CHAMPIONS</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="fan-type">Fan type</label>
+        <select id="fan-type" onchange="liveUpdate()">
+          <option value="">Select fan type...</option>
+          <option value="Casual">Casual</option>
+          <option value="Dedicated">Dedicated</option>
+          <option value="Obsessive">Obsessive</option>
+          <option value="Face Paint">Face Paint</option>
+        </select>
+      </div>
+
+      <button class="generate-btn" onclick="generateCard()">Generate my card</button>
+    </div>
+
+    <div class="card-column">
+      <div class="trading-card" id="trading-card">
+        <div class="card-placeholder">
+          <div class="card-placeholder-icon">🎴</div>
+          <div class="card-placeholder-text">Fill in the form to generate your card</div>
+        </div>
+      </div>
+
+      <div class="card-actions" id="card-actions" style="display:none">
+        <button class="btn btn-gold" onclick="downloadCard()">Download your card</button>
+        <button class="btn btn-ghost" onclick="shareCard()">🐦 Share on Twitter</button>
+        <a href="/fanpacks" class="btn btn-orange" id="card-fanpack-btn">Get the fan pack</a>
+        <p class="print-note">Tip: use your browser's print function (Ctrl+P) to save as PDF</p>
+      </div>
+
+      <div class="share-section" id="share-section" style="display:none">
+        <h3>Share this to get 3 free predictions</h3>
+        <p>Share your card on Twitter and tag @FanZone2026 to unlock 3 bonus match predictions on GoalPredict.</p>
+        <button class="btn btn-ghost" onclick="shareForPredictions()">Share for free predictions</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="/">FanZone</a> &nbsp;|&nbsp; <a href="/fanroast">Fan Roast</a> &nbsp;|&nbsp; <a href="/predict">Predictions</a> &nbsp;|&nbsp; World Cup 2026 starts June 11
+</footer>
+
+<script>
+let cardGenerated = false;
+let currentData = {};
+
+const teamColors = {};
+
+function getTeamData() {
+  const teamRaw = document.getElementById('fan-team').value;
+  if (!teamRaw) return null;
+  const parts = teamRaw.split('|');
+  return { name: parts[0], flag: parts[1], color: parts[2] };
+}
+
+function liveUpdate() {
+  // Just keeps form responsive, no live card render
+}
+
+function generateCard() {
+  const name = document.getElementById('fan-name').value.trim();
+  const teamRaw = document.getElementById('fan-team').value;
+  const prediction = document.getElementById('fan-prediction').value;
+  const fanType = document.getElementById('fan-type').value;
+
+  if (!name) { alert('Enter your first name!'); return; }
+  if (!teamRaw) { alert('Pick your team!'); return; }
+  if (!prediction) { alert('Make a prediction!'); return; }
+  if (!fanType) { alert('Choose your fan type!'); return; }
+
+  const team = getTeamData();
+  currentData = { name, team, prediction, fanType };
+
+  const serial = Math.floor(Math.random() * 9000 + 1000);
+
+  const isPredictionBold = prediction === 'WORLD CHAMPIONS';
+  const predDisplay = isPredictionBold ? '★ ' + prediction + ' ★' : prediction;
+
+  const card = document.getElementById('trading-card');
+  card.style.background = `linear-gradient(160deg, ${team.color}18 0%, #0d0d0d 55%, ${team.color}0a 100%)`;
+  card.style.borderColor = team.color + '30';
+  card.style.boxShadow = `0 0 0 1px ${team.color}25, 0 20px 60px rgba(0,0,0,0.7), inset 0 1px 0 ${team.color}15`;
+
+  card.innerHTML = `
+    <div class="card-event">World Cup 2026 Official</div>
+    <div class="card-flag-area" style="border-color: ${team.color}40; background: ${team.color}12;">${team.flag}</div>
+    <div class="card-name">${name.toUpperCase()}</div>
+    <div class="card-divider" style="background: linear-gradient(90deg, transparent, ${team.color}, transparent);"></div>
+    <div class="card-stats">
+      <div class="stat-row" style="border-color: ${team.color}20;">
+        <span class="stat-key">Nation</span>
+        <span class="stat-val">${team.name}</span>
+      </div>
+      <div class="stat-row" style="border-color: ${team.color}20;">
+        <span class="stat-key">Prediction</span>
+        <span class="stat-val" style="${isPredictionBold ? 'color: var(--gold-light); font-weight: 900;' : ''}">${predDisplay}</span>
+      </div>
+      <div class="stat-row" style="border-color: ${team.color}20;">
+        <span class="stat-key">Fan Type</span>
+        <span class="stat-val">${fanType}</span>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-brand">FanZone</span>
+      <span class="card-serial">#${serial}</span>
+    </div>
+  `;
+
+  card.style.animation = 'none';
+  void card.offsetWidth;
+  card.style.animation = 'cardReveal 0.5s ease forwards';
+
+  document.getElementById('card-actions').style.display = 'flex';
+  document.getElementById('share-section').style.display = 'block';
+  document.getElementById('card-fanpack-btn').textContent = `Get the ${team.name} fan pack`;
+
+  cardGenerated = true;
+  incrementCounter();
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function downloadCard() {
+  window.print();
+}
+
+function shareCard() {
+  const { name, team, prediction, fanType } = currentData;
+  const text = `I just got my World Cup 2026 fan card. ${team.flag} ${team.name} supporter. Predicted: ${prediction}. Who are you backing? #FanZone #WorldCup2026`;
+  const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`;
+  window.open(url, '_blank');
+}
+
+function shareForPredictions() {
+  const { name, team } = currentData;
+  const text = `Just generated my World Cup 2026 fan card! ${team ? team.flag + ' ' + team.name : 'Pick your team'} till the final. Get yours: #FanZone #WorldCup2026 @FanZone2026`;
+  const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`;
+  window.open(url, '_blank');
+}
+
+function incrementCounter() {
+  const el = document.getElementById('card-counter');
+  let count = parseInt(el.textContent.replace(/,/g, ''));
+  count++;
+  el.textContent = count.toLocaleString();
+}
+
+function startAutoIncrement() {
+  function tick() {
+    const el = document.getElementById('card-counter');
+    let count = parseInt(el.textContent.replace(/,/g, ''));
+    count += Math.floor(Math.random() * 2) + 1;
+    el.textContent = count.toLocaleString();
+    setTimeout(tick, Math.random() * 25000 + 12000);
+  }
+  setTimeout(tick, Math.random() * 25000 + 12000);
+}
+
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes cardReveal {
+    from { opacity: 0; transform: scale(0.9) rotateY(10deg); }
+    to { opacity: 1; transform: scale(1) rotateY(0deg); }
+  }
+`;
+document.head.appendChild(style);
+
+startAutoIncrement();
+</script>
+</body>
+</html>
